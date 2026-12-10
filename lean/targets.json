@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161345-711D-oeis-a392707-gapfree-odd-combinatorial-bridge",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write the parts of a partition of $n$ in weakly increasing order as $y_1\\le \\cdots\\le y_r$. Its zero-based partial alternating sums are given by $s_0=0$ and $s_j=y_j-s_{j-1}$ for $1\\le j\\le r$. Thus each part satisfies $y_j=s_{j-1}+s_j$.\n\nProve that for every nonnegative integer $n$, the number of partitions of $n$ with $s_0<s_1<\\cdots<s_r$ equals the number of partitions of $n$ whose set of part sizes is exactly $\\{2i+1\\mid 0\\le i<k\\}$ for some nonnegative integer $k$.",
+          "title": "Equal counts for strict first-sums partitions and gap-free odd partitions",
+          "value": "OEIS A392707 asks for the positive-degree coefficients of the mock theta function $\\psi(q)$ as partition counts. OEIS A053251 records these coefficients as counts of gap-free odd partitions. The partition-count equality extends to weight zero by counting the empty partition on both sides."
+        },
+        "zh": {
+          "statement": "将 $n$ 的一个整数分拆按非递减顺序写成 $y_1\\le \\cdots\\le y_r$。取 $s_0=0$，对 $1\\le j\\le r$ 定义 $s_j=y_j-s_{j-1}$，得到从零开始的交错部分和。因此，每个部件都是相邻两项的和，即 $y_j=s_{j-1}+s_j$。\n\n证明对每个非负整数 $n$，满足 $s_0<s_1<\\cdots<s_r$ 的 $n$ 的分拆数，等于部件取值集合恰为 $\\{2i+1\\mid 0\\le i<k\\}$ 的 $n$ 的分拆数，其中 $k$ 是某个非负整数。",
+          "title": "严格递增交错部分和的分拆与无缺口奇数分拆等数",
+          "value": "OEIS A392707 猜想给出模拟 θ 函数 $\\psi(q)$ 的正次数系数的一种分拆解释。OEIS A053251 记载了这些系数的无缺口奇数分拆解释。两侧各计入一个空分拆后，分拆计数等式也适用于 $n=0$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A392707, revision 10, Comments (%C), the sentence beginning “Conjecture”. The preceding two paragraphs give the partial alternating sums and adjacent-sum definitions.",
+        "path": "README.md",
+        "prior_credit": "Trureturing’s card_strictFirstSums_eq_gapfreeOdd proves the partition-count equality for every natural number at revision 5c944556f920f3b2806b458e82866ad0544e7b5b. OEIS A053251 records the gap-free odd-part interpretation in positive degrees. The formal target includes the empty partition on both sides.",
+        "revision": "beb19bf04d8bfeb34e8e9c313fc36ebf8b7cab0d",
+        "sha256": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5"
+      },
+      "state": "preparing",
+      "target_digest": "f93a8d8a4a2275596d3830c249898b880198bde13afc8fca3f622e7b6e70ae39"
+    }
+  }
 }
