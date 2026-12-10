@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write the parts of a partition of $n$ in weakly increasing order as $y_1\\le \\cdots\\le y_r$.",
+      "id": "sorted-parts",
+      "lean_fragment": "A392707.IsStrictFirstSums (p.parts.sort (· ≤ ·))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Partition parts are positive integers and may repeat. Each odd size in the displayed set occurs at least once.",
+      "id": "positive-parts",
+      "lean_fragment": "(Finset.univ : Finset (Nat.Partition n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its zero-based partial alternating sums are given by $s_0=0$ and $s_j=y_j-s_{j-1}$ for $1\\le j\\le r$. Thus each part satisfies $y_j=s_{j-1}+s_j$.",
+      "id": "alternating-sums",
+      "lean_fragment": "List.zipWith (· + ·) (0 :: s) s = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$s_0<s_1<\\cdots<s_r$",
+      "id": "strict-increase",
+      "lean_fragment": "s.Pairwise (· < ·) ∧ (∀ x ∈ s, 0 < x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose set of part sizes is exactly $\\{2i+1\\mid 0\\le i<k\\}$ for some nonnegative integer $k$",
+      "id": "odd-support",
+      "lean_fragment": "∃ k : ℕ, ∀ x : ℕ, x ∈ parts ↔ ∃ i < k, x = 2 * i + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every nonnegative integer $n$, the number of partitions of $n$ with $s_0<s_1<\\cdots<s_r$ equals the number of partitions of $n$ whose set of part sizes is exactly $\\{2i+1\\mid 0\\le i<k\\}$ for some nonnegative integer $k$.",
+      "id": "count-equality",
+      "lean_fragment": "∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => A392707.IsStrictFirstSums (p.parts.sort (· ≤ ·)))).card =\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => A392707.GapfreeOdd p.parts)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=0$, both sides count the empty partition, with $r=k=0$.",
+      "id": "empty-partition",
+      "lean_fragment": "∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-beb19bf04d8bfeb34e8e9c313fc36ebf8b7cab0d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes an equality of finite partition counts for every natural weight using the adjacent-sum characterization and exact odd support. The coefficient identification is documented in the fixed problem archive.",
+      "credit": "Gus Wiseman is credited for the A392707 entry and its conjectural count. The fixed TrureTuring declaration card_strictFirstSums_eq_gapfreeOdd proves the empty-inclusive partition equality.",
+      "motivation": "The two families impose visibly different conditions on partitions of the same weight. The count identity connects the strict alternating-sum family to the gap-free odd-part interpretation recorded for A053251.",
+      "statement": "Write the parts of a partition of $n$ in weakly increasing order as $y_1\\le \\cdots\\le y_r$. Its zero-based partial alternating sums are given by $s_0=0$ and $s_j=y_j-s_{j-1}$ for $1\\le j\\le r$. Thus each part satisfies $y_j=s_{j-1}+s_j$.\n\nProve that for every nonnegative integer $n$, the number of partitions of $n$ with $s_0<s_1<\\cdots<s_r$ equals the number of partitions of $n$ whose set of part sizes is exactly $\\{2i+1\\mid 0\\le i<k\\}$ for some nonnegative integer $k$.",
+      "title": "Equal counts for strict first-sums partitions and gap-free odd partitions"
+    },
+    "zh": {
+      "contribution": "冻结命题把相邻项和刻画及奇数部件取值的双向条件编码为每个自然数重量上的有限计数等式。系数识别的文献依据见固定问题档案。",
+      "credit": "Gus Wiseman 署名 A392707 条目及其猜想。TrureTuring 的固定声明 card_strictFirstSums_eq_gapfreeOdd 证明计入空分拆后的两族计数等式。",
+      "motivation": "两个分拆族对同一重量分别施加交错部分和条件和奇数部件取值条件。计数等式将严格递增的分拆族与 A053251 所载的无缺口奇数分拆联系起来。",
+      "statement": "将 $n$ 的一个整数分拆按非递减顺序写成 $y_1\\le \\cdots\\le y_r$。取 $s_0=0$，对 $1\\le j\\le r$ 定义 $s_j=y_j-s_{j-1}$，得到从零开始的交错部分和。因此，每个部件都是相邻两项的和，即 $y_j=s_{j-1}+s_j$。\n\n证明对每个非负整数 $n$，满足 $s_0<s_1<\\cdots<s_r$ 的 $n$ 的分拆数，等于部件取值集合恰为 $\\{2i+1\\mid 0\\le i<k\\}$ 的 $n$ 的分拆数，其中 $k$ 是某个非负整数。",
+      "title": "严格递增交错部分和的分拆与无缺口奇数分拆等数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161345-711D-oeis-a392707-gapfree-odd-combinatorial-bridge",
+  "review_scope": {
+    "boundary_cases": "Weight zero admits just the empty partition. Its zero-based sequence has only the initial zero and its support endpoint is zero. Each filtered cardinality is one.",
+    "correspondence": {
+      "conclusion": "For every natural weight the two finite filters have equal cardinality, including the two singleton filters at weight zero.",
+      "correspondence": "The integer recurrence and the adjacent-sum equations are equivalent by rearrangement. Strictness from zero implies positivity of the tail, and multiset membership gives the exact support condition.",
+      "definitions": "The left predicate expresses the zero-prepended adjacent sums of a positive strictly increasing natural list. The right predicate expresses exact support equal to the first k positive odd sizes.",
+      "hypotheses": "Each partition has positive parts, admits repeats and has weight n. Both filters apply to the same finite type Nat.Partition n.",
+      "reviewer": "site-review-knqssVXVpPgnZv_G1Fz8fIN2BtdrJxATw5GOWHNLM2I",
+      "scope": "The frozen proposition is the empty-inclusive combinatorial formulation. The original positive-degree coefficient question also uses the documented A053251 identification.",
+      "source_statement": "A392707 revision 10 Comments lines 204, 206 and 208 give the transforms and ask for the A053251 count. The fixed archive records the interpretation by gap-free odd partitions in positive degrees."
+    },
+    "dependencies": "The target imports Mathlib. The proof wrapper imports the fixed TrureTuring module, which uses its adjacent-sum definition and fixed weak sibling. The source interpretation of A053251 is documented in the archive.",
+    "domains": "The weight n, all part sizes, the witness-list entries, the support endpoint k, and the index i in Lean are natural numbers. The documentary subtraction is the integer recurrence.",
+    "nonvacuity": "For each positive weight n, the single part n qualifies on the left and n copies of one qualify on the right. The empty partition witnesses both families at zero.",
+    "preparer": "site-publication-beb19bf04d8bfeb34e8e9c313fc36ebf8b7cab0d",
+    "reviewer": "site-review-knqssVXVpPgnZv_G1Fz8fIN2BtdrJxATw5GOWHNLM2I",
+    "source_sha256": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5",
+    "target_digest": "f93a8d8a4a2275596d3830c249898b880198bde13afc8fca3f622e7b6e70ae39"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A392707, revision 10, Comments (%C), the sentence beginning “Conjecture”. The preceding two paragraphs give the partial alternating sums and adjacent-sum definitions.",
+    "path": "README.md",
+    "prior_credit": "Trureturing’s card_strictFirstSums_eq_gapfreeOdd proves the partition-count equality for every natural number at revision 5c944556f920f3b2806b458e82866ad0544e7b5b. OEIS A053251 records the gap-free odd-part interpretation in positive degrees. The formal target includes the empty partition on both sides.",
+    "revision": "beb19bf04d8bfeb34e8e9c313fc36ebf8b7cab0d",
+    "sha256": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5"
+  },
+  "source_digest": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5",
+  "sources": {
+    "README.md": {
+      "sha256": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Adjacent sums of a strictly increasing sequence starting at zero. -/\ndef A392707.IsStrictFirstSums (y : List ℕ) : Prop :=\n  ∃ s : List ℕ, s.Pairwise (· < ·) ∧ (∀ x ∈ s, 0 < x) ∧\n    List.zipWith (· + ·) (0 :: s) s = y\n\n/-- The distinct part sizes form an initial segment of the positive odd integers. -/\ndef A392707.GapfreeOdd (parts : Multiset ℕ) : Prop :=\n  ∃ k : ℕ, ∀ x : ℕ, x ∈ parts ↔ ∃ i < k, x = 2 * i + 1\n\nopen scoped Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => A392707.IsStrictFirstSums (p.parts.sort (· ≤ ·)))).card =\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => A392707.GapfreeOdd p.parts)).card\n",
+    "state": "preparing",
+    "target_digest": "f93a8d8a4a2275596d3830c249898b880198bde13afc8fca3f622e7b6e70ae39"
+  },
+  "target_id": "proposition"
+}
