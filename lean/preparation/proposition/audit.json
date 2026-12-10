@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sorting the empty partition at weight zero gives an empty list of length zero.",
+      "clause": "sorted-parts",
+      "conclusion": "The strict first-sums predicate is applied to that sorted list before its partition is counted.",
+      "definitions": "Sorting the multiset of parts by ≤ gives the unique nondecreasing list y with the same multiplicities.",
+      "dependencies": "Mathlib supplies Nat.Partition, its parts multiset, and sorting by the standard natural order.",
+      "hypotheses": "Nat.Partition n supplies positive parts summing to n, and sorting preserves each occurrence.",
+      "nonvacuity": "For every positive n, the partition consisting of the single part n has a sorted list.",
+      "quantifiers": "Each left-hand candidate ranges over the finite type of partitions of the common natural weight n.",
+      "scope_and_credit": "The OEIS examples at lines 256 and 258 use the reversed order convention, also defined in A392694 at line 200.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero positivity permits no parts. The empty multiset represents the unique partition.",
+      "clause": "positive-parts",
+      "conclusion": "A partition contributes once to a cardinality regardless of the multiplicities in its multiset of parts.",
+      "definitions": "Each candidate stores a multiset of positive parts of total weight n. A multiset records multiplicities.",
+      "dependencies": "Mathlib Nat.Partition supplies the positivity and weight invariants used by both filters.",
+      "hypotheses": "The left filter retains repeats when sorting and the right filter tests whether each permitted odd size occurs.",
+      "nonvacuity": "At positive weight, the multiset containing n copies of one is an admissible partition even when those copies repeat.",
+      "quantifiers": "Every candidate in either filter is a partition of the same natural weight n, and every part satisfies positivity.",
+      "scope_and_credit": "A392694 Comments line 200 defines reversed partitions as weakly increasing positive sequences. A053251 contributes the odd support interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the recurrence has no positive indices, and zipping [0] with the empty list gives the empty list.",
+      "clause": "alternating-sums",
+      "conclusion": "Zipping the zero-prepended witness with the witness itself makes exactly r adjacent sums, giving the sorted list y.",
+      "definitions": "The signed alternating formula with zero base satisfies the stated integer recurrence, equivalently adjacent addition.",
+      "dependencies": "Lean uses natural addition and List.zipWith. The strict positive witness permits the integer recurrence to be represented by addition.",
+      "hypotheses": "The parts are positive integers and the initial sum is fixed at zero. Under the strictness test all later sums are positive.",
+      "nonvacuity": "For the source example y=(1,3,6), the positive witness (1,2,4) satisfies all three adjacent equations.",
+      "quantifiers": "The recurrence uses every index j from one through the length r. Its initial value determines the sequence uniquely.",
+      "scope_and_credit": "A392707 Comments lines 204 and 206 give the alternating and adjacent-sum transformations that this clause relates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tail has vacuous positivity and pairwise order, giving a valid chain consisting only of the initial zero.",
+      "clause": "strict-increase",
+      "conclusion": "Pairwise strict order and positivity on the tail witness express exactly the strict order of the entire zero-prepended list.",
+      "definitions": "For finite lists, consecutive strict comparisons extend to all ordered pairs by transitivity of the natural order.",
+      "dependencies": "List.Pairwise and the transitive strict order on natural numbers encode the order condition.",
+      "hypotheses": "The zero base and the strict chain force every entry after index zero into the positive natural numbers.",
+      "nonvacuity": "A singleton positive witness (n) for each n greater than zero gives the strictly increasing chain (0,n).",
+      "quantifiers": "List.Pairwise checks every earlier and later pair, and the positivity condition checks each element against the initial zero.",
+      "scope_and_credit": "A392707 lines 206 and 208 require strict increase. The weak condition has its own conjecture in A392694 line 208.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 the indexed set is empty. The unique partition of weight zero has exactly this support.",
+      "clause": "odd-support",
+      "conclusion": "The biconditional both excludes sizes outside the initial odd segment and requires every size inside it to occur.",
+      "definitions": "The allowed indices are naturals i with i less than k. Their images are 1, 3, through the kth positive odd number.",
+      "dependencies": "Multiset membership records whether a size occurs. Natural multiplication and addition give the required odd sizes.",
+      "hypotheses": "The parts form a multiset and each permitted size must occur at least once. Additional copies of an occurring size are permitted.",
+      "nonvacuity": "For positive weight n, the partition into n copies of one has exact support {1} with endpoint k=1.",
+      "quantifiers": "For each right-hand partition there exists a natural endpoint k. Every natural size x is then checked for membership.",
+      "scope_and_credit": "The A053251 interpretation is recorded in the fixed archive. TrureTuring proves the equality with this exact support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universally quantified weight includes zero. Both finite filters there have cardinality one.",
+      "clause": "count-equality",
+      "conclusion": "The strict first-sums filter has the same cardinality as the exact initial odd-support filter at every weight.",
+      "definitions": "Each side counts the partitions in its own filter by the cardinality of the corresponding Finset.",
+      "dependencies": "Mathlib provides the finite type of partitions and Finset.card. The fixed TrureTuring theorem supplies the proof.",
+      "hypotheses": "The sorted-list and exact odd-support conditions are internal to their respective filters. The equation has no external premise.",
+      "nonvacuity": "The singleton partition on the left and the all-ones partition on the right witness nonempty filters at every positive weight.",
+      "quantifiers": "There is one universal natural weight n, shared by both finite filtered partition types, with no upper bound.",
+      "scope_and_credit": "A392707 Comments line 208 is the positive-degree coefficient question. The recorded A053251 interpretation yields the combinatorial formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each side therefore contributes exactly one at zero. The ordinary psi series has constant coefficient zero.",
+      "clause": "empty-partition",
+      "conclusion": "The witness s=[] satisfies the adjacent-sum condition, and k=0 satisfies the exact empty-support condition.",
+      "definitions": "The empty partition has an empty sorted list, empty multiset support, and total weight zero.",
+      "dependencies": "The zero-weight assertion follows from the Mathlib partition definition and the two frozen predicates.",
+      "hypotheses": "A positive part would force positive total weight, so only the empty partition can occur at weight zero.",
+      "nonvacuity": "The empty partition is present in both filters and the two explicit witnesses certify its membership.",
+      "quantifiers": "The case n=0 is included by the universal natural weight, and the two witnesses are local to their filters.",
+      "scope_and_credit": "The archive Route and Evidence record the empty-inclusive normalization. The pinned theorem uses every natural weight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f4b508528081bf86a40fe56a8e35dd2e5a41739fcd967945863e0b47a3257f1",
+  "repository": "lean4human/L4H-20261210-161345-711D-oeis-a392707-gapfree-odd-combinatorial-bridge",
+  "reviewer_operation": "site-review-knqssVXVpPgnZv_G1Fz8fIN2BtdrJxATw5GOWHNLM2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen mathematical prose in README.md lines 5, 7 and 15 specifies all of the target: positive partition parts with multiplicity, reversed order, zero-based alternating sums and their adjacent-sum form, strictness including the initial zero, exact odd support with an existential endpoint, universal equality of the two finite counts, and the empty partition on both sides. The A392707 Comments and the fixed archive establish the source of the positive-degree question, the A053251 combinatorial interpretation, and the empty-inclusive normalization. The seven anchored clauses cover these obligations and preserve the direction of the equality.",
+  "source_digest": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5",
+  "target_id": "proposition"
+}
