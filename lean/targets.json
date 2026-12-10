@@ -24,6 +24,30 @@
           "value": "OEIS A392707 猜想给出模拟 θ 函数 $\\psi(q)$ 的正次数系数的一种分拆解释。OEIS A053251 记载了这些系数的无缺口奇数分拆解释。两侧各计入一个空分拆后，分拆计数等式也适用于 $n=0$。"
         }
       },
+      "review": {
+        "boundary_cases": "Weight zero admits just the empty partition. Its zero-based sequence has only the initial zero and its support endpoint is zero. Each filtered cardinality is one.",
+        "correspondence": {
+          "conclusion": "For every natural weight the two finite filters have equal cardinality, including the two singleton filters at weight zero.",
+          "correspondence": "The integer recurrence and the adjacent-sum equations are equivalent by rearrangement. Strictness from zero implies positivity of the tail, and multiset membership gives the exact support condition.",
+          "definitions": "The left predicate expresses the zero-prepended adjacent sums of a positive strictly increasing natural list. The right predicate expresses exact support equal to the first k positive odd sizes.",
+          "hypotheses": "Each partition has positive parts, admits repeats and has weight n. Both filters apply to the same finite type Nat.Partition n.",
+          "reviewer": "site-review-knqssVXVpPgnZv_G1Fz8fIN2BtdrJxATw5GOWHNLM2I",
+          "scope": "The frozen proposition is the empty-inclusive combinatorial formulation. The original positive-degree coefficient question also uses the documented A053251 identification.",
+          "source_statement": "A392707 revision 10 Comments lines 204, 206 and 208 give the transforms and ask for the A053251 count. The fixed archive records the interpretation by gap-free odd partitions in positive degrees."
+        },
+        "dependencies": "The target imports Mathlib. The proof wrapper imports the fixed TrureTuring module, which uses its adjacent-sum definition and fixed weak sibling. The source interpretation of A053251 is documented in the archive.",
+        "domains": "The weight n, all part sizes, the witness-list entries, the support endpoint k, and the index i in Lean are natural numbers. The documentary subtraction is the integer recurrence.",
+        "evidence": {
+          "audit_sha256": "2fd75d272b8dbc2d4fd155a1b7cd582f4620536597852152aed37e4a4885a450",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f4b508528081bf86a40fe56a8e35dd2e5a41739fcd967945863e0b47a3257f1"
+        },
+        "nonvacuity": "For each positive weight n, the single part n qualifies on the left and n copies of one qualify on the right. The empty partition witnesses both families at zero.",
+        "preparer": "site-publication-beb19bf04d8bfeb34e8e9c313fc36ebf8b7cab0d",
+        "reviewer": "site-review-knqssVXVpPgnZv_G1Fz8fIN2BtdrJxATw5GOWHNLM2I",
+        "source_sha256": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5",
+        "target_digest": "f93a8d8a4a2275596d3830c249898b880198bde13afc8fca3f622e7b6e70ae39"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "beb19bf04d8bfeb34e8e9c313fc36ebf8b7cab0d",
         "sha256": "3ddbbb431c69b94e5e844941632cd0efa754d0c499b41cc26f13574da41f8af5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f93a8d8a4a2275596d3830c249898b880198bde13afc8fca3f622e7b6e70ae39"
     }
   }
